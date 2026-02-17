@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLB Stock - Global Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        /* 게이지 애니메이션 효과 */
+        .progress-fill { transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="pb-24 md:pb-0">
+
+    <aside class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 glass p-6 z-50">
+        <div class="mb-10 text-2xl font-black text-blue-500 tracking-tighter italic">MLB STOCK.</div>
+        <nav class="space-y-4 flex-1 text-sm font-medium">
+            <a href="#" class="flex items-center space-x-3 p-3 bg-blue-600 rounded-xl text-white"><span>👤</span><span>My Assets</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🔍</span><span>Search</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>📰</span><span>News</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🏆</span><span>Hall</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>💰</span><span>Store</span></a>
+        </nav>
+    </aside>
+
+    <main class="md:ml-64 p-4 md:p-10 max-w-7xl mx-auto">
+        
+        <header class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-black tracking-tight">MY DASHBOARD</h2>
+            <div class="flex items-center space-x-4">
+                <span class="text-xs font-bold text-slate-500">SERVER: KOR 🇰🇷</span>
+                <div class="w-10 h-10 bg-slate-700 rounded-full border-2 border-blue-500"></div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            
+            <section class="lg:col-span-2 glass rounded-3xl p-8 shadow-2xl">
+                <div class="flex justify-between items-start mb-8">
+                    <div>
+                        <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Total Assets</p>
+                        <h3 class="text-5xl font-black mt-2 leading-none">$ 10,420</h3>
+                    </div>
+                    <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/20">
+                        ▲ 4.2% (S1)
+                    </span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-700/50">
+                    
+                    <div>
+                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight">
+                            <span class="text-slate-400">TRADING MISSION (최소 5회)</span>
+                            <span class="text-blue-400">3 / 5 COMPLETED</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="progress-fill h-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]" style="width: 60%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight">
+                            <span class="text-slate-400">STOCK RATIO (최소 50%)</span>
+                            <span class="text-orange-400">42% (Need More)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-800 rounded-full relative">
+                            <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500/50 z-10 shadow-[0_0_5px_red]"></div>
+                            <div class="progress-fill h-full bg-orange-500" style="width: 42%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="glass rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <h4 class="font-bold text-sm mb-4 flex items-center">
+                        <span class="mr-2">🏆</span> 시즌 1 예상 랭킹
+                    </h4>
+                    <div class="text-center py-4">
+                        <p class="text-4xl font-black text-yellow-500"># 1,204</p>
+                        <p class="text-xs text-slate-500 mt-1 uppercase">Top 12.5% of Global</p>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700">
+                    <p class="text-[10px] text-slate-500 font-bold mb-2 uppercase">Earned Badges</p>
+                    <div class="flex space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-xs">💎</div>
+                        <div class="w-8 h-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-xs opacity-40">❓</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="flex justify-between items-end mb-6">
+            <h3 class="text-xl font-bold font-black tracking-tight uppercase">My Portfolio</h3>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="glass p-5 rounded-2xl border border-slate-700 hover:border-blue-500 transition-all group">
+                <div class="flex justify-between mb-4">
+                    <span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-400 font-bold">#원클럽맨</span>
+                    <span class="text-green-400 text-xs font-bold">▲ 1.2%</span>
+                </div>
+                <p class="text-xl font-black group-hover:text-blue-400 transition">Ohtani Shohei</p>
+                <p class="text-xs text-slate-500 font-medium">LAD • Designated Hitter</p>
+                <div class="mt-6 flex justify-between items-end">
+                    <p class="font-black text-lg">$ 4,200</p>
+                    <button class="text-[10px] bg-blue-600 px-4 py-1.5 rounded-full font-black uppercase tracking-tighter">Trade</button>
+                </div>
+            </div>
+            </div>
+
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 glass border-t border-slate-700 flex justify-around items-center p-4 z-50">
+        <a href="#" class="flex flex-col items-center text-blue-500 font-bold"><span class="text-xl">👤</span><span class="text-[10px]">My</span></a>
+        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">🔍</span><span class="text-[10px]">Search</span></a>
+        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">📰</span><span class="text-[10px]">News</span></a>
+        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">🏆</span><span class="text-[10px]">Hall</span></a>
+        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">💰</span><span class="text-[10px]">Store</span></a>
+    </nav>
+
+</body>
+</html>
