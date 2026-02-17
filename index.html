@@ -7,10 +7,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; transition: all 0.3s ease; }
         .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-        /* 게이지 애니메이션 효과 */
         .progress-fill { transition: width 1s ease-in-out; }
+        /* 언어 버튼 활성화 스타일 */
+        .lang-btn.active { background-color: #2563eb; color: white; border-color: #3b82f6; }
     </style>
 </head>
 <body class="pb-24 md:pb-0">
@@ -18,111 +19,157 @@
     <aside class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 glass p-6 z-50">
         <div class="mb-10 text-2xl font-black text-blue-500 tracking-tighter italic">MLB STOCK.</div>
         <nav class="space-y-4 flex-1 text-sm font-medium">
-            <a href="#" class="flex items-center space-x-3 p-3 bg-blue-600 rounded-xl text-white"><span>👤</span><span>My Assets</span></a>
-            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🔍</span><span>Search</span></a>
-            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>📰</span><span>News</span></a>
-            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🏆</span><span>Hall</span></a>
-            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>💰</span><span>Store</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 bg-blue-600 rounded-xl text-white"><span id="nav-my-icon">👤</span><span data-key="nav-my">내 자산</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🔍</span><span data-key="nav-search">종목 검색</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>📰</span><span data-key="nav-news">뉴스</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>🏆</span><span data-key="nav-hall">명예의 전당</span></a>
+            <a href="#" class="flex items-center space-x-3 p-3 hover:bg-slate-800 rounded-xl transition text-slate-400"><span>💰</span><span data-key="nav-store">상점</span></a>
         </nav>
     </aside>
 
     <main class="md:ml-64 p-4 md:p-10 max-w-7xl mx-auto">
         
         <header class="flex justify-between items-center mb-8">
-            <h2 class="text-3xl font-black tracking-tight">MY DASHBOARD</h2>
-            <div class="flex items-center space-x-4">
-                <span class="text-xs font-bold text-slate-500">SERVER: KOR 🇰🇷</span>
-                <div class="w-10 h-10 bg-slate-700 rounded-full border-2 border-blue-500"></div>
+            <h2 class="text-3xl font-black tracking-tight uppercase" data-key="header-title">My Dashboard</h2>
+            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
+                <button onclick="setLanguage('kor')" id="btn-kor" class="lang-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition">KOR</button>
+                <button onclick="setLanguage('usa')" id="btn-usa" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">USA</button>
             </div>
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-            
             <section class="lg:col-span-2 glass rounded-3xl p-8 shadow-2xl">
                 <div class="flex justify-between items-start mb-8">
                     <div>
-                        <p class="text-slate-400 text-xs font-bold tracking-widest uppercase">Total Assets</p>
+                        <p class="text-slate-400 text-xs font-bold tracking-widest uppercase" data-key="asset-label">Total Assets</p>
                         <h3 class="text-5xl font-black mt-2 leading-none">$ 10,420</h3>
                     </div>
-                    <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/20">
-                        ▲ 4.2% (S1)
-                    </span>
+                    <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/20">▲ 4.2% (S1)</span>
                 </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-700/50">
-                    
                     <div>
-                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight">
-                            <span class="text-slate-400">TRADING MISSION (최소 5회)</span>
-                            <span class="text-blue-400">3 / 5 COMPLETED</span>
+                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight uppercase">
+                            <span class="text-slate-400" data-key="mission-trade">Trading Mission (Min 5)</span>
+                            <span class="text-blue-400" data-key="mission-trade-status">3 / 5 Completed</span>
                         </div>
                         <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="progress-fill h-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]" style="width: 60%"></div>
+                            <div class="progress-fill h-full bg-blue-500" style="width: 60%"></div>
                         </div>
                     </div>
-
                     <div>
-                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight">
-                            <span class="text-slate-400">STOCK RATIO (최소 50%)</span>
-                            <span class="text-orange-400">42% (Need More)</span>
+                        <div class="flex justify-between text-[11px] font-black mb-2 tracking-tight uppercase">
+                            <span class="text-slate-400" data-key="mission-ratio">Stock Ratio (Min 50%)</span>
+                            <span class="text-orange-400" data-key="mission-ratio-status">42% (Need More)</span>
                         </div>
                         <div class="w-full h-3 bg-slate-800 rounded-full relative">
-                            <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500/50 z-10 shadow-[0_0_5px_red]"></div>
+                            <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500/50 z-10"></div>
                             <div class="progress-fill h-full bg-orange-500" style="width: 42%"></div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
             <section class="glass rounded-3xl p-6 flex flex-col justify-between">
                 <div>
                     <h4 class="font-bold text-sm mb-4 flex items-center">
-                        <span class="mr-2">🏆</span> 시즌 1 예상 랭킹
+                        <span class="mr-2 text-lg">🏆</span> <span data-key="rank-title">Estimated Rank</span>
                     </h4>
                     <div class="text-center py-4">
                         <p class="text-4xl font-black text-yellow-500"># 1,204</p>
-                        <p class="text-xs text-slate-500 mt-1 uppercase">Top 12.5% of Global</p>
+                        <p class="text-[10px] text-slate-500 mt-1 uppercase" data-key="rank-desc">Top 12.5% of Global</p>
                     </div>
                 </div>
                 <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700">
-                    <p class="text-[10px] text-slate-500 font-bold mb-2 uppercase">Earned Badges</p>
+                    <p class="text-[10px] text-slate-500 font-bold mb-2 uppercase" data-key="badge-label">Earned Badges</p>
                     <div class="flex space-x-2">
-                        <div class="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-xs">💎</div>
+                        <div class="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500 flex items-center justify-center text-xs shadow-[0_0_10px_rgba(59,130,246,0.3)]">💎</div>
                         <div class="w-8 h-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-xs opacity-40">❓</div>
                     </div>
                 </div>
             </section>
         </div>
 
-        <div class="flex justify-between items-end mb-6">
-            <h3 class="text-xl font-bold font-black tracking-tight uppercase">My Portfolio</h3>
-        </div>
-        
+        <h3 class="text-xl font-black tracking-tight uppercase mb-6" data-key="portfolio-title">My Portfolio</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="glass p-5 rounded-2xl border border-slate-700 hover:border-blue-500 transition-all group">
-                <div class="flex justify-between mb-4">
-                    <span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-400 font-bold">#원클럽맨</span>
-                    <span class="text-green-400 text-xs font-bold">▲ 1.2%</span>
+                <div class="flex justify-between mb-4 text-[10px] font-bold">
+                    <span class="px-2 py-0.5 bg-slate-800 rounded text-slate-400" data-key="tag-oneclub">#OneClubMan</span>
+                    <span class="text-green-400">▲ 1.2%</span>
                 </div>
                 <p class="text-xl font-black group-hover:text-blue-400 transition">Ohtani Shohei</p>
                 <p class="text-xs text-slate-500 font-medium">LAD • Designated Hitter</p>
                 <div class="mt-6 flex justify-between items-end">
                     <p class="font-black text-lg">$ 4,200</p>
-                    <button class="text-[10px] bg-blue-600 px-4 py-1.5 rounded-full font-black uppercase tracking-tighter">Trade</button>
+                    <button class="text-[10px] bg-blue-600 px-4 py-1.5 rounded-full font-black uppercase tracking-tighter" data-key="btn-trade">Trade</button>
                 </div>
             </div>
-            </div>
-
+        </div>
     </main>
 
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 glass border-t border-slate-700 flex justify-around items-center p-4 z-50">
-        <a href="#" class="flex flex-col items-center text-blue-500 font-bold"><span class="text-xl">👤</span><span class="text-[10px]">My</span></a>
-        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">🔍</span><span class="text-[10px]">Search</span></a>
-        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">📰</span><span class="text-[10px]">News</span></a>
-        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">🏆</span><span class="text-[10px]">Hall</span></a>
-        <a href="#" class="flex flex-col items-center text-slate-500"><span class="text-xl text-slate-700">💰</span><span class="text-[10px]">Store</span></a>
-    </nav>
+    <script>
+        const translations = {
+            kor: {
+                "header-title": "나의 대시보드",
+                "nav-my": "내 자산",
+                "nav-search": "종목 검색",
+                "nav-news": "뉴스",
+                "nav-hall": "명예의 전당",
+                "nav-store": "상점",
+                "asset-label": "총 자산 규모",
+                "mission-trade": "거래 미션 (최소 5회)",
+                "mission-trade-status": "3 / 5 완료",
+                "mission-ratio": "주식 비중 (최소 50%)",
+                "mission-ratio-status": "42% (미달)",
+                "rank-title": "시즌 1 예상 순위",
+                "rank-desc": "전 세계 상위 12.5%",
+                "badge-label": "획득한 뱃지",
+                "portfolio-title": "보유 종목 현황",
+                "tag-oneclub": "#원클럽맨",
+                "btn-trade": "거래하기"
+            },
+            usa: {
+                "header-title": "My Dashboard",
+                "nav-my": "My Assets",
+                "nav-search": "Search",
+                "nav-news": "News",
+                "nav-hall": "Hall of Fame",
+                "nav-store": "Store",
+                "asset-label": "Total Assets",
+                "mission-trade": "Trading Mission (Min 5)",
+                "mission-trade-status": "3 / 5 Completed",
+                "mission-ratio": "Stock Ratio (Min 50%)",
+                "mission-ratio-status": "42% (Need More)",
+                "rank-title": "Estimated Rank",
+                "rank-desc": "Top 12.5% of Global",
+                "badge-label": "Earned Badges",
+                "portfolio-title": "My Portfolio",
+                "tag-oneclub": "#OneClubMan",
+                "btn-trade": "Trade"
+            }
+        };
 
+        function setLanguage(lang) {
+            // 1. 텍스트 변경
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            // 2. 버튼 스타일 변경
+            document.getElementById('btn-kor').classList.toggle('active', lang === 'kor');
+            document.getElementById('btn-usa').classList.toggle('active', lang === 'usa');
+            
+            // 3. 브라우저 언어 설정 저장 (선택 사항)
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        // 초기 언어 설정 (저장된 설정이 없으면 한국어 기본)
+        const savedLang = localStorage.getItem('preferred-lang') || 'kor';
+        setLanguage(savedLang);
+    </script>
 </body>
 </html>
