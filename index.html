@@ -15,6 +15,7 @@
         .lang-btn.active { background-color: #2563eb; color: white; }
         .nav-item.active { color: #3b82f6; font-weight: 900; }
         .badge-locked { filter: grayscale(1) opacity(0.3); }
+        .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; display: flex; justify-content: space-around; align-items: center; z-index: 100; border-top: 1px solid rgba(255,255,255,0.1); }
     </style>
 </head>
 <body class="pb-24 md:pb-0">
@@ -30,52 +31,56 @@
         </nav>
     </aside>
 
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 glass h-20 flex justify-around items-center z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
-        <button onclick="showTab('my')" class="nav-item flex flex-col items-center active" id="nav-mb-my"><span class="text-xl">👤</span><span class="text-[10px] mt-1" data-key="nav-my">My</span></button>
-        <button onclick="showTab('search')" class="nav-item flex flex-col items-center" id="nav-mb-search"><span class="text-xl">🔍</span><span class="text-[10px] mt-1" data-key="nav-search">Search</span></button>
-        <button onclick="showTab('news')" class="nav-item flex flex-col items-center" id="nav-mb-news"><span class="text-xl">📰</span><span class="text-[10px] mt-1" data-key="nav-news">News</span></button>
-        <button onclick="showTab('hall')" class="nav-item flex flex-col items-center" id="nav-mb-hall"><span class="text-xl">🏆</span><span class="text-[10px] mt-1" data-key="nav-hall">Hall</span></button>
-        <button onclick="showTab('store')" class="nav-item flex flex-col items-center" id="nav-mb-store"><span class="text-xl">💰</span><span class="text-[10px] mt-1" data-key="nav-store">Store</span></button>
+    <nav class="md:hidden mobile-nav glass shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
+        <button onclick="showTab('my')" class="nav-item flex flex-col items-center active" id="nav-mb-my"><span class="text-xl">👤</span><span class="text-[10px] mt-1" data-key="nav-my">내 자산</span></button>
+        <button onclick="showTab('search')" class="nav-item flex flex-col items-center" id="nav-mb-search"><span class="text-xl">🔍</span><span class="text-[10px] mt-1" data-key="nav-search">검색</span></button>
+        <button onclick="showTab('news')" class="nav-item flex flex-col items-center" id="nav-mb-news"><span class="text-xl">📰</span><span class="text-[10px] mt-1" data-key="nav-news">뉴스</span></button>
+        <button onclick="showTab('hall')" class="nav-item flex flex-col items-center" id="nav-mb-hall"><span class="text-xl">🏆</span><span class="text-[10px] mt-1" data-key="nav-hall">명예</span></button>
+        <button onclick="showTab('store')" class="nav-item flex flex-col items-center" id="nav-mb-store"><span class="text-xl">💰</span><span class="text-[10px] mt-1" data-key="nav-store">상점</span></button>
     </nav>
 
     <main class="md:ml-64 p-4 md:p-10 max-w-7xl mx-auto">
         
         <header class="flex justify-between items-center mb-8">
             <div>
-                <h2 id="current-tab-title" class="text-2xl md:text-3xl font-black tracking-tight uppercase" data-key="header-my">My Assets</h2>
-                <p class="text-[10px] text-blue-400 font-bold tracking-widest uppercase">Season 1 Live</p>
+                <h2 id="current-tab-title" class="text-2xl md:text-3xl font-black tracking-tight uppercase" data-key="header-my">My Dashboard</h2>
+                <p class="text-[10px] text-blue-400 font-bold tracking-widest uppercase" data-key="season-status">Season 1 Live</p>
             </div>
             <div class="flex items-center space-x-3">
                 <div class="flex bg-slate-800 p-1 rounded-lg border border-slate-700">
-                    <button onclick="setLanguage('kor')" id="btn-kor" class="lang-btn active px-2 py-1 rounded-md text-[10px] font-bold transition">KOR</button>
-                    <button onclick="setLanguage('usa')" id="btn-usa" class="lang-btn px-2 py-1 rounded-md text-[10px] font-bold transition">USA</button>
+                    <button onclick="setLanguage('kor')" id="btn-kor" class="lang-btn active px-3 py-1.5 rounded-md text-[10px] font-bold transition">KOR</button>
+                    <button onclick="setLanguage('usa')" id="btn-usa" class="lang-btn px-3 py-1.5 rounded-md text-[10px] font-bold transition">USA</button>
                 </div>
-                <div class="w-10 h-10 bg-slate-700 rounded-full border-2 border-blue-500"></div>
             </div>
         </header>
 
         <div id="tab-my" class="tab-content active">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
                 <section class="lg:col-span-2 glass rounded-3xl p-8 shadow-2xl">
-                    <div class="mb-8">
-                        <p class="text-slate-400 text-xs font-bold uppercase" data-key="asset-label">Net Worth</p>
-                        <h3 class="text-5xl font-black mt-2 leading-none">$ 10,420</h3>
+                    <div class="mb-8 flex justify-between items-start">
+                        <div>
+                            <p class="text-slate-400 text-xs font-bold uppercase" data-key="asset-label">Net Worth</p>
+                            <h3 class="text-5xl font-black mt-2 leading-none">$ 10,420</h3>
+                        </div>
+                        <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/20">▲ 4.2%</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-700/50">
                         <div>
-                            <div class="flex justify-between text-[11px] font-black mb-2 uppercase">
+                            <div class="flex justify-between text-[11px] font-black mb-2 uppercase tracking-tighter">
                                 <span class="text-slate-400" data-key="mission-trade">Trade Mission</span>
-                                <span class="text-blue-400">3 / 5</span>
+                                <span class="text-blue-400" data-key="mission-trade-status">3 / 5 Done</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-blue-500" style="width: 60%"></div></div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-500" style="width: 60%"></div>
+                            </div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-[11px] font-black mb-2 uppercase">
+                            <div class="flex justify-between text-[11px] font-black mb-2 uppercase tracking-tighter">
                                 <span class="text-slate-400" data-key="mission-ratio">Stock Ratio</span>
-                                <span class="text-orange-400">42%</span>
+                                <span class="text-orange-400" data-key="mission-ratio-status">42% (Warning)</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-800 rounded-full relative">
-                                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500 z-10"></div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full relative">
+                                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500 z-10 shadow-[0_0_5px_red]"></div>
                                 <div class="h-full bg-orange-500" style="width: 42%"></div>
                             </div>
                         </div>
@@ -84,33 +89,31 @@
                 <div class="glass rounded-3xl p-8 flex flex-col justify-center text-center">
                     <p class="text-xs font-bold text-slate-500 uppercase mb-2" data-key="rank-title">Rank</p>
                     <p class="text-5xl font-black text-yellow-500"># 1,204</p>
+                    <p class="text-[10px] text-slate-500 mt-2 uppercase" data-key="rank-desc">Top 12.5% Global</p>
                 </div>
             </div>
+            <h3 class="text-xl font-black mb-6 uppercase" data-key="portfolio-title">My Portfolio</h3>
+            <div id="portfolio-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                </div>
         </div>
 
         <div id="tab-search" class="tab-content">
             <div class="mb-8 flex space-x-2">
-                <input type="text" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm" placeholder="Search Players (#Journeyman, #Rookie...)">
-                <button class="bg-blue-600 px-6 rounded-xl font-bold">GO</button>
+                <input type="text" id="search-input" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none" placeholder="Search Players...">
+                <button class="bg-blue-600 px-8 rounded-xl font-black uppercase text-sm" data-key="btn-go">GO</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass p-4 rounded-2xl hover:border-blue-500 transition cursor-pointer">
-                    <p class="text-[10px] text-blue-400 font-bold mb-2">#JOURNEYMAN</p>
-                    <p class="font-black">Aaron Judge</p>
-                    <p class="text-xs text-slate-500 mb-4">NYY • OF</p>
-                    <div class="flex justify-between items-end"><p class="font-bold">$ 5,100</p><span class="text-red-400 text-xs">▼ 0.8%</span></div>
+            <div id="search-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 </div>
-            </div>
         </div>
 
         <div id="tab-news" class="tab-content">
             <div class="space-y-4">
-                <div class="glass p-6 rounded-3xl flex flex-col md:flex-row gap-6">
-                    <div class="w-full md:w-40 h-24 bg-slate-800 rounded-xl shrink-0"></div>
+                <div class="glass p-6 rounded-3xl flex flex-col md:flex-row gap-6 hover:border-slate-600 transition">
+                    <div class="w-full md:w-40 h-28 bg-slate-800 rounded-2xl flex items-center justify-center text-3xl">⚾</div>
                     <div>
-                        <span class="text-xs text-blue-500 font-bold uppercase">Breaking</span>
-                        <h4 class="text-lg font-bold mt-1">Ohtani's historic 50-50 ball auction reaches record high</h4>
-                        <p class="text-sm text-slate-400 mt-2">The bidding for Shohei Ohtani's 50th home run ball has surpassed $3 million...</p>
+                        <span class="text-[10px] text-blue-500 font-black uppercase tracking-widest" data-key="news-breaking">Breaking</span>
+                        <h4 class="text-lg font-bold mt-1" data-key="news-title-1">Ohtani's historic 50-50 ball auction hits record $3M</h4>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed" data-key="news-desc-1">The bidding for Shohei Ohtani's 50th home run ball has surpassed unprecedented levels...</p>
                     </div>
                 </div>
             </div>
@@ -118,23 +121,28 @@
 
         <div id="tab-hall" class="tab-content">
             <div class="mb-10">
-                <h3 class="font-bold mb-4" data-key="hall-badges">Badges (15/100)</h3>
-                <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-12 gap-3">
-                    <div class="aspect-square glass rounded-xl flex items-center justify-center text-xl shadow-lg shadow-blue-500/10">💎</div>
-                    <div class="aspect-square glass rounded-xl flex items-center justify-center text-xl shadow-lg shadow-orange-500/10">🔥</div>
-                    <div class="aspect-square glass rounded-xl flex items-center justify-center text-xl badge-locked">🔒</div>
-                    <div class="aspect-square glass rounded-xl flex items-center justify-center text-xl badge-locked">🔒</div>
+                <h3 class="font-black mb-6 uppercase" data-key="hall-badges">Badges (15/100)</h3>
+                <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-3">
+                    <div class="aspect-square glass rounded-2xl flex items-center justify-center text-2xl shadow-lg hover:border-blue-500 cursor-pointer transition">💎</div>
+                    <div class="aspect-square glass rounded-2xl flex items-center justify-center text-2xl shadow-lg hover:border-orange-500 cursor-pointer transition">🔥</div>
+                    <div class="aspect-square glass rounded-2xl flex items-center justify-center text-2xl shadow-lg hover:border-green-500 cursor-pointer transition">⚾</div>
+                    <div class="aspect-square glass rounded-2xl flex items-center justify-center text-2xl shadow-lg hover:border-purple-500 cursor-pointer transition">👑</div>
+                    <script>
+                        for(let i=0; i<16; i++) {
+                            document.write('<div class="aspect-square glass rounded-2xl flex items-center justify-center text-2xl badge-locked">🔒</div>');
+                        }
+                    </script>
                 </div>
             </div>
         </div>
 
         <div id="tab-store" class="tab-content">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass p-6 rounded-3xl border border-blue-500/30">
-                    <p class="text-xl mb-4">💳</p>
-                    <h4 class="font-bold">Season Pass</h4>
-                    <p class="text-xs text-slate-400 mt-2 mb-6">Unlock exclusive badges and lower trading fees.</p>
-                    <button class="w-full bg-blue-600 py-3 rounded-xl font-bold">$ 9.99</button>
+                <div class="glass p-8 rounded-[2rem] border border-blue-500/30 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center text-3xl mb-6">💳</div>
+                    <h4 class="font-black text-xl uppercase" data-key="store-pass-title">Season Pass</h4>
+                    <p class="text-sm text-slate-400 mt-4 mb-8 leading-relaxed" data-key="store-pass-desc">Unlock exclusive badges and lower trading fees for the entire season.</p>
+                    <button class="w-full bg-blue-600 py-4 rounded-2xl font-black uppercase tracking-tighter hover:bg-blue-500 transition">$ 9.99</button>
                 </div>
             </div>
         </div>
@@ -142,65 +150,92 @@
     </main>
 
     <script>
-        // 1. 탭 전환 로직
-        function showTab(tabId) {
-            // 모든 컨텐츠 숨기기
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            // 모든 네비 메뉴 활성화 해제
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            
-            // 선택한 탭 보이기
-            document.getElementById('tab-' + tabId).classList.add('active');
-            
-            // 네비 메뉴 활성화 스타일 (PC/Mobile 모두)
-            document.getElementById('nav-pc-' + tabId).classList.add('active');
-            document.getElementById('nav-mb-' + tabId).classList.add('active');
+        // --- 1. 데이터 정의 ---
+        const players = [
+            { id: 1, team: "LAD", pos: "DH/P", price: 4200, trend: "+1.2%", kName: "오타니 쇼헤이", eName: "Shohei Ohtani", kTag: "#50-50클럽", eTag: "#50-50Club" },
+            { id: 2, team: "NYY", pos: "OF", price: 5100, trend: "-0.8%", kName: "애런 저지", eName: "Aaron Judge", kTag: "#홈런왕", eTag: "#HR_King" },
+            { id: 3, team: "SF", pos: "OF", price: 2800, trend: "+0.5%", kName: "이정후", eName: "Jung-hoo Lee", kTag: "#KBO출신", eTag: "#FromKBO" },
+            { id: 4, team: "SD", pos: "INF", price: 3100, trend: "+2.1%", kName: "김하성", eName: "Ha-seong Kim", kTag: "#골드글러브", eTag: "#GoldGlove" },
+            { id: 5, team: "LAD", pos: "UTIL", price: 3900, trend: "+0.2%", kName: "무키 베츠", eName: "Mookie Betts", kTag: "#멀티포지션", eTag: "#MultiPos" },
+            { id: 6, team: "TEX", pos: "SS", price: 3400, trend: "-1.1%", kName: "코리 시거", eName: "Corey Seager", kTag: "#WS_MVP", eTag: "#WS_MVP" },
+            { id: 7, team: "CIN", pos: "SS", price: 2100, trend: "+5.4%", kName: "엘리 데 라 크루즈", eName: "Elly De La Cruz", kTag: "#도루왕후보", eTag: "#Speedster" },
+            { id: 8, team: "ATL", pos: "OF", price: 4500, trend: "-0.3%", kName: "로날드 아쿠냐 Jr.", eName: "Ronald Acuna Jr.", kTag: "#호타준족", eTag: "#PowerSpeed" },
+            { id: 9, team: "LAD", pos: "1B", price: 3200, trend: "+0.1%", kName: "프레디 프리먼", eName: "Freddie Freeman", kTag: "#안타제조기", eTag: "#HittingMachine" },
+            { id: 10, team: "NYY", pos: "OF", price: 4800, trend: "+0.9%", kName: "후안 소토", eName: "Juan Soto", kTag: "#출루머신", eTag: "#OBP_Monster" },
+            { id: 11, team: "NYY", pos: "SP", price: 4100, trend: "-0.5%", kName: "게릿 콜", eName: "Gerrit Cole", kTag: "#사이영", eTag: "#CyYoung" },
+            { id: 12, team: "BAL", pos: "SP", price: 3500, trend: "+1.8%", kName: "코빈 번스", eName: "Corbin Burnes", kTag: "#에이스", eTag: "#Ace" }
+        ];
 
-            // 헤더 제목 변경
-            const titles = { my: "My Assets", search: "Search", news: "News", hall: "Hall of Fame", store: "Store" };
-            document.getElementById('current-tab-title').innerText = titles[tabId];
+        const translations = {
+            kor: {
+                "nav-my": "내 자산", "nav-search": "검색", "nav-news": "뉴스", "nav-hall": "명예", "nav-store": "상점",
+                "header-my": "나의 대시보드", "header-search": "선수 검색", "header-news": "메이저리그 소식", "header-hall": "명예의 전당", "header-store": "아이템 상점",
+                "season-status": "시즌 1 진행 중", "asset-label": "총 자산 순가치",
+                "mission-trade": "거래 미션", "mission-trade-status": "3 / 5회 완료",
+                "mission-ratio": "주식 비중 (최소 50%)", "mission-ratio-status": "42% (비중 부족!)",
+                "rank-title": "예상 순위", "rank-desc": "전 세계 상위 12.5%",
+                "portfolio-title": "보유 종목 현황", "btn-trade": "거래하기", "btn-go": "검색",
+                "hall-badges": "획득한 뱃지 (15/100)",
+                "news-breaking": "속보", "news-title-1": "오타니 50-50 기념구, 경매가 300만 달러 돌파", "news-desc-1": "쇼헤이 오타니의 역사적인 50번째 홈런볼 낙찰가가 기록적인 수치에 도달했습니다...",
+                "store-pass-title": "시즌 패스", "store-pass-desc": "독점 뱃지 활성화 및 거래 수수료 감면 혜택을 누리세요."
+            },
+            usa: {
+                "nav-my": "My Assets", "nav-search": "Search", "nav-news": "News", "nav-hall": "Hall", "nav-store": "Store",
+                "header-my": "My Dashboard", "header-search": "Player Search", "header-news": "MLB News Feed", "header-hall": "Hall of Fame", "header-store": "Item Store",
+                "season-status": "Season 1 LIVE", "asset-label": "Net Worth",
+                "mission-trade": "Trade Mission", "mission-trade-status": "3 / 5 Done",
+                "mission-ratio": "Stock Ratio (Min 50%)", "mission-ratio-status": "42% (Need More!)",
+                "rank-title": "Rank", "rank-desc": "Top 12.5% Global",
+                "portfolio-title": "My Portfolio", "btn-trade": "Trade", "btn-go": "GO",
+                "hall-badges": "Badges (15/100)",
+                "news-breaking": "BREAKING", "news-title-1": "Ohtani's 50-50 ball auction hits record $3M", "news-desc-1": "The historic 50th home run ball from Shohei Ohtani has reached unprecedented levels...",
+                "store-pass-title": "Season Pass", "store-pass-desc": "Unlock exclusive badges and lower trading fees for the season."
+            }
+        };
+
+        // --- 2. 핵심 함수 ---
+        function renderPlayers(lang) {
+            const searchList = document.getElementById('search-list');
+            const portfolioList = document.getElementById('portfolio-list');
+            searchList.innerHTML = '';
+            portfolioList.innerHTML = '';
+
+            players.forEach((p, index) => {
+                const name = lang === 'kor' ? p.kName : p.eName;
+                const tag = lang === 'kor' ? p.kTag : p.eTag;
+                const btnText = lang === 'kor' ? '거래하기' : 'Trade';
+
+                const cardHTML = `
+                    <div class="glass p-5 rounded-2xl border border-slate-700 hover:border-blue-500 transition cursor-pointer group">
+                        <p class="text-[9px] text-blue-400 font-black mb-1">${tag}</p>
+                        <p class="text-base font-black group-hover:text-blue-400 transition">${name}</p>
+                        <p class="text-[10px] text-slate-500 mb-4">${p.team} • ${p.pos}</p>
+                        <div class="flex justify-between items-end">
+                            <div><p class="text-sm font-black">$ ${p.price.toLocaleString()}</p><span class="${p.trend.includes('+') ? 'text-green-400' : 'text-red-400'} text-[10px]">${p.trend}</span></div>
+                            <button class="text-[9px] bg-blue-600 px-3 py-1.5 rounded-full font-black uppercase">${btnText}</button>
+                        </div>
+                    </div>
+                `;
+                searchList.innerHTML += cardHTML;
+                if(index < 3) portfolioList.innerHTML += cardHTML; // 샘플로 3명만 포트폴리오에 노출
+            });
+
+            // 검색어 플레이스홀더 변경
+            document.getElementById('search-input').placeholder = lang === 'kor' ? "선수명, 팀, 태그 검색..." : "Search name, team, tags...";
         }
 
-        // 2. 언어 전환 데이터
-        const translations = {
-    kor: {
-        "nav-my": "내 자산", "nav-search": "검색", "nav-news": "뉴스", "nav-hall": "명예", "nav-store": "상점",
-        "header-my": "나의 대시보드", "header-search": "선수 검색", "header-news": "메이저리그 소식", "header-hall": "명예의 전당", "header-store": "아이템 상점",
-        "asset-label": "총 자산 순가치", 
-        "mission-trade": "거래 미션", "mission-trade-status": "3 / 5회 완료",
-        "mission-ratio": "주식 비중 (최소 50%)", "mission-ratio-status": "42% (비중 부족!)",
-        "rank-title": "예상 순위", "rank-desc": "전 세계 상위 12.5%",
-        "hall-badges": "획득한 뱃지 (15/100)",
-        "portfolio-title": "보유 종목", "btn-trade": "거래하기",
-        "search-placeholder": "선수 이름이나 태그(#저니맨) 검색...",
-        "news-breaking": "속보",
-        "news-title-1": "오타니 50-50 기념구, 경매가 300만 달러 돌파",
-        "news-desc-1": "쇼헤이 오타니의 역사적인 50번째 홈런볼 낙찰가가 기록적인 수치에 도달했습니다...",
-        "tag-journeyman": "#저니맨",
-        "store-pass-title": "시즌 패스",
-        "store-pass-desc": "독점 뱃지 활성화 및 거래 수수료 감면 혜택을 누리세요."
-    },
-    usa: {
-        "nav-my": "My Assets", "nav-search": "Search", "nav-news": "News", "nav-hall": "Hall", "nav-store": "Store",
-        "header-my": "My Dashboard", "header-search": "Player Search", "header-news": "MLB News Feed", "header-hall": "Hall of Fame", "header-store": "Item Store",
-        "asset-label": "Net Worth", 
-        "mission-trade": "Trade Mission", "mission-trade-status": "3 / 5 Done",
-        "mission-ratio": "Stock Ratio (Min 50%)", "mission-ratio-status": "42% (Need More!)",
-        "rank-title": "Estimated Rank", "rank-desc": "Top 12.5% Global",
-        "hall-badges": "Badges (15/100)",
-        "portfolio-title": "My Portfolio", "btn-trade": "Trade",
-        "search-placeholder": "Search name or tags (#Journeyman)...",
-        "news-breaking": "BREAKING",
-        "news-title-1": "Ohtani's 50-50 ball auction hits record $3M",
-        "news-desc-1": "The historic 50th home run ball from Shohei Ohtani has reached unprecedented bidding levels...",
-        "tag-journeyman": "#Journeyman",
-        "store-pass-title": "Season Pass",
-        "store-pass-desc": "Unlock exclusive badges and lower trading fees."
-    }
-};
-
-// HTML 내에서 데이터를 바꿀 요소들에 data-key를 추가했습니다. 
-// 예: <p data-key="news-title-1">오타니 50-50...</p>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('nav-pc-' + tabId).classList.add('active');
+            document.getElementById('nav-mb-' + tabId).classList.add('active');
+            
+            const titles = { my: "header-my", search: "header-search", news: "header-news", hall: "header-hall", store: "header-store" };
+            const currentLang = localStorage.getItem('preferred-lang') || 'kor';
+            document.getElementById('current-tab-title').innerText = translations[currentLang][titles[tabId]];
+            document.getElementById('current-tab-title').setAttribute('data-key', titles[tabId]);
+        }
 
         function setLanguage(lang) {
             document.querySelectorAll('[data-key]').forEach(el => {
@@ -210,9 +245,10 @@
             document.getElementById('btn-kor').classList.toggle('active', lang === 'kor');
             document.getElementById('btn-usa').classList.toggle('active', lang === 'usa');
             localStorage.setItem('preferred-lang', lang);
+            renderPlayers(lang); // 언어 변경 시 선수 리스트도 다시 그림
         }
 
-        // 초기화
+        // --- 3. 초기화 ---
         const savedLang = localStorage.getItem('preferred-lang') || 'kor';
         setLanguage(savedLang);
     </script>
